@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;700;900&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── GLOBAL THEME & TYPOGRAPHY ── */
+body {
+  /* Removed !important background color to allow Tailwind theme toggling to work */
+  font-family: 'Noto Kufi Arabic', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-kufi { 
+  font-family: 'Noto Kufi Arabic', sans-serif; 
+}
+
+/* ── SCROLLBAR STYLING ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #52525b, #a1a1aa);
+  border-radius: 99px;
+}
+
+/* ════════════════════════════════════════════════════════
+   SILVER FLAME ANIMATIONS — Cinematic / Arcane Energy
+════════════════════════════════════════════════════════ */
+
+@keyframes flame-rise {
+  0%   { transform: translateY(5px) scaleY(0.5); opacity: 0; }
+  30%  { opacity: 0.8; }
+  80%  { opacity: 0.5; }
+  100% { transform: translateY(-20px) scaleY(1.5); opacity: 0; }
+}
+
+@keyframes ember-drift {
+  0%   { transform: translate(0, 0) scale(1); opacity: 0; }
+  20%  { opacity: 0.9; }
+  100% { transform: translate(10px, -30px) scale(0); opacity: 0; }
+}
+
+/* Utility classes mapping to the keyframes */
+.animate-flame-rise { animation: flame-rise ease-in-out infinite; }
+.animate-ember-drift { animation: ember-drift ease-out infinite; }
+.animate-pulse-slow { animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-flame-rise,
+  .animate-ember-drift,
+  .animate-pulse-slow {
+    animation: none !important;
+  }
+}
